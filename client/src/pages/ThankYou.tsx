@@ -34,9 +34,10 @@ export default function ThankYou() {
               إذا كان لديك أي استفسارات أو ترغب في معرفة المزيد عن هذا البحث، يرجى التواصل معنا.
             </p>
             
-            <div className="text-xs text-gray-500 mt-6">
-              <p>Cognitive Pharmacy Models Across MENA Region</p>
-              <p className="mt-1">استبيان: النهوض بالتكامل الصحي الرقمي في صحة المرأة - خدمات الصيدلة</p>
+            <div className="text-xs text-gray-600 mt-6">
+              
+              <p className="mt-1">School of Pharmacy, The University of Jordan</p>
+              <p className="text-gray-500 mt-2">© 2025 Cognitive Pharmacy Models Across MENA Region</p>
             </div>
           </div>
           

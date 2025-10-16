@@ -134,8 +134,9 @@ export default function Home() {
 
         {/* Footer */}
         <div className="text-center mt-12 text-sm text-gray-600">
-          <p>© 2024 Cognitive Pharmacy Models Across MENA Region</p>
-          <p className="mt-2">For research inquiries, please contact the research team</p>
+          
+          <p className="mt-1">School of Pharmacy, The University of Jordan</p>
+          <p className="mt-2">© 2025 Cognitive Pharmacy Models Across MENA Region</p>
         </div>
       </div>
     </div>
