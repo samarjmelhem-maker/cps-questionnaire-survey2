@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { getDb } from '../db';
 import { responses, googleSheetsConfig } from '../../drizzle/schema';
 import { eq, and, sql } from 'drizzle-orm';
+import { syncResponseToGoogleSheets, syncAllUnsyncedResponses, exportToCSV } from '../services/googleSheets';
 
 const router = Router();
 
@@ -144,24 +145,7 @@ router.get('/stats/:country', async (req, res) => {
 
 // Sync a specific response to Google Sheets
 async function syncToGoogleSheets(responseId: number, country: string) {
-  const db = await getDb();
-  if (!db) {
-    console.warn('Database not available for sync');
-    return;
-  }
-  
-  // TODO: Implement Google Sheets API integration
-  // This will be implemented in the next step
-  console.log(`Syncing response ${responseId} for ${country} to Google Sheets`);
-  
-  // For now, just mark as synced
-  await db
-    .update(responses)
-    .set({ 
-      syncedToGoogleSheets: true,
-      googleSheetsSyncedAt: new Date()
-    })
-    .where(eq(responses.id, responseId));
+  await syncResponseToGoogleSheets(responseId);
 }
 
 // Manual sync endpoint for all unsynced responses
@@ -183,14 +167,12 @@ router.post('/sync/:country', async (req, res) => {
         )
       );
 
-    for (const response of unsyncedResponses) {
-      await syncToGoogleSheets(response.id, country);
-    }
+    const syncedCount = await syncAllUnsyncedResponses(country);
 
     res.json({ 
       success: true, 
-      synced: unsyncedResponses.length,
-      message: `Synced ${unsyncedResponses.length} responses to Google Sheets` 
+      synced: syncedCount,
+      message: `Synced ${syncedCount} responses to Google Sheets` 
     });
   } catch (error) {
     console.error('Error syncing responses:', error);
@@ -199,4 +181,22 @@ router.post('/sync/:country', async (req, res) => {
 });
 
 export default router;
+
+
+
+// Export responses as CSV
+router.get('/export/:country/csv', async (req, res) => {
+  try {
+    const { country } = req.params;
+    
+    const csv = await exportToCSV(country);
+    
+    res.setHeader('Content-Type', 'text/csv');
+    res.setHeader('Content-Disposition', `attachment; filename="${country}_responses.csv"`);
+    res.send(csv);
+  } catch (error) {
+    console.error('Error exporting CSV:', error);
+    res.status(500).json({ error: 'Failed to export CSV' });
+  }
+});
 
