@@ -688,7 +688,6 @@ export default function QuestionnaireForm() {
             تم إعداد هذا الاستبيان لأغراض البحث العلمي، وجميع المعلومات المقدمة ستبقى سرية ومجهولة الهوية.
           </p>
           
-          <p className="text-xs text-gray-600">School of Pharmacy, The University of Jordan</p>
           <p className="text-xs text-gray-500 mt-1">© 2025 Cognitive Pharmacy Models Across MENA Region</p>
         </div>
       </div>

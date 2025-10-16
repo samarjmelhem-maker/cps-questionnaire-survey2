@@ -36,7 +36,6 @@ export default function ThankYou() {
             
             <div className="text-xs text-gray-600 mt-6">
               
-              <p className="mt-1">School of Pharmacy, The University of Jordan</p>
               <p className="text-gray-500 mt-2">© 2025 Cognitive Pharmacy Models Across MENA Region</p>
             </div>
           </div>
