@@ -1,0 +1,43 @@
+CREATE TABLE `googleSheetsConfig` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`country` enum('jordan','uae','ksa','algeria') NOT NULL,
+	`spreadsheetId` varchar(255),
+	`sheetName` varchar(100),
+	`lastSyncedAt` timestamp,
+	`totalResponses` int DEFAULT 0,
+	`createdAt` timestamp DEFAULT (now()),
+	`updatedAt` timestamp DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `googleSheetsConfig_id` PRIMARY KEY(`id`),
+	CONSTRAINT `googleSheetsConfig_country_unique` UNIQUE(`country`)
+);
+--> statement-breakpoint
+CREATE TABLE `responses` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`entryNumber` int NOT NULL,
+	`country` enum('jordan','uae','ksa','algeria') NOT NULL,
+	`city` text,
+	`environment` text,
+	`pharmacyType` text,
+	`position` text,
+	`gender` text,
+	`yearsOfPractice` text,
+	`qualification` text,
+	`confidenceLevel` text,
+	`receivedTraining` text,
+	`knowledgeLevel` text,
+	`likertResponses` json,
+	`providesDigitalServices` text,
+	`digitalConsultationPercentage` text,
+	`digitalTools` json,
+	`pharmacyReadiness` text,
+	`barriers` json,
+	`trainingNeeds` json,
+	`additionalSupport` text,
+	`digitalCollaborations` text,
+	`submittedAt` timestamp DEFAULT (now()),
+	`ipAddress` varchar(45),
+	`userAgent` text,
+	`syncedToGoogleSheets` boolean DEFAULT false,
+	`googleSheetsSyncedAt` timestamp,
+	CONSTRAINT `responses_id` PRIMARY KEY(`id`)
+);
