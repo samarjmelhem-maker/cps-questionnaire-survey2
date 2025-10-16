@@ -35,7 +35,7 @@ export default function ThankYou() {
             </p>
             
             <div className="text-xs text-gray-500 mt-6">
-              <p>Dr Samar J Melhem - CPS_Project</p>
+              <p>Cognitive Pharmacy Models Across MENA Region</p>
               <p className="mt-1">استبيان: النهوض بالتكامل الصحي الرقمي في صحة المرأة - خدمات الصيدلة</p>
             </div>
           </div>

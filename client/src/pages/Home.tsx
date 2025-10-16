@@ -18,7 +18,7 @@ export default function Home() {
         <div className="container mx-auto px-4 py-6">
           <div className="text-center">
             <h1 className="text-2xl md:text-3xl font-bold text-blue-900">
-              Dr Samar J Melhem - CPS_Project
+              Cognitive Pharmacy Models Across MENA Region
             </h1>
             <p className="text-sm text-gray-600 mt-1">Community Pharmacy Services Research</p>
           </div>
@@ -134,7 +134,7 @@ export default function Home() {
 
         {/* Footer */}
         <div className="text-center mt-12 text-sm text-gray-600">
-          <p>© 2024 Dr Samar J Melhem - CPS_Project</p>
+          <p>© 2024 Cognitive Pharmacy Models Across MENA Region</p>
           <p className="mt-2">For research inquiries, please contact the research team</p>
         </div>
       </div>

@@ -687,7 +687,7 @@ export default function QuestionnaireForm() {
           <p className="text-sm text-gray-700">
             تم إعداد هذا الاستبيان لأغراض البحث العلمي، وجميع المعلومات المقدمة ستبقى سرية ومجهولة الهوية.
           </p>
-          <p className="text-xs text-gray-600 mt-2">Dr Samar J Melhem - CPS_Project</p>
+          <p className="text-xs text-gray-600 mt-2">Cognitive Pharmacy Models Across MENA Region</p>
         </div>
       </div>
     </div>
