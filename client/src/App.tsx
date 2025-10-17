@@ -13,9 +13,10 @@ function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path="/:country" component={QuestionnaireForm} />
       <Route path="/form/:country" component={QuestionnaireForm} />
       <Route path="/thank-you" component={ThankYou} />
-      <Route path={"/404"} component={NotFound} />
+      <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
